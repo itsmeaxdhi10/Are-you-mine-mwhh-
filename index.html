@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Ponaah 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8a8b8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      width: 300px;
+      padding: 30px 20px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* 🐱 IMAGE */
+    .cat-img {
+      width: 110px;
+      margin-bottom: 10px;
+      animation: bounce 1.5s infinite, blink 4s infinite;
+      transform-origin: center;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* 👀 BLINK */
+    @keyframes blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    h2 {
+      margin: 15px 0;
+      font-size: 20px;
+      color: black;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #ff4d6d, #ff1e90);
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #ddd;
+      color: #555;
+      position: relative;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* 💥 LOVE BLAST (FIXED VISIBILITY) */
+    #blast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 45px;
+      font-weight: bold;
+      color: #000; /* 🔥 BLACK for visibility */
+      text-shadow: 0 0 20px white; /* glow effect */
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .show {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 1;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" class="cat-img">
+
+  <h2 id="text">Ameyaa, will you be my valentine? 💖</h2>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes 😍</button>
+    <button id="no" onmouseover="moveNo()">No 😏</button>
+  </div>
+
+  <div class="footer">"No" seems a bit shy 😈</div>
+</div>
+
+<div id="blast">I LOVE YOU ❤️</div>
+
+<script>
+
+// YES CLICK 💥
+function yesClick() {
+  document.getElementById("card").style.display = "none";
+
+  let blast = document.getElementById("blast");
+  blast.classList.add("show");
+
+  // 👀 FAST BLINK REACTION
+  let img = document.querySelector(".cat-img");
+  img.style.animation = "bounce 1.5s infinite, blink 0.3s 5";
+
+  setTimeout(() => {
+    blast.innerText = "Ponaah ❤️ You are mine 😌";
+  }, 1500);
+}
+
+// NO ESCAPE 😏 (IMPROVED)
+function moveNo() {
+  const btn = document.getElementById("no");
+
+  btn.style.position = "fixed";
+  btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+</script>
+
+</body>
+</html>
